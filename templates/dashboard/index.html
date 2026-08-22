@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Google Workspace Dashboard - AI Email Automation Agent{% endblock %}
+{% block page_title %}Workspace Overview{% endblock %}
+
+{% block content %}
+<!-- Google Cloud Style KPI Metrics Grid -->
+<div class="kpi-grid">
+  <div class="card kpi-card">
+    <div class="kpi-icon" style="background: rgba(26, 115, 232, 0.12); color: var(--google-blue);">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </div>
+    <div>
+      <div class="kpi-value">{{ unread_count }}</div>
+      <div class="kpi-label">Unread Inbox Emails</div>
+    </div>
+  </div>
+
+  <div class="card kpi-card">
+    <div class="kpi-icon" style="background: rgba(155, 114, 203, 0.15); color: var(--accent);">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg>
+    </div>
+    <div>
+      <div class="kpi-value">{{ active_automations }}</div>
+      <div class="kpi-label">Active Workflows</div>
+    </div>
+  </div>
+
+  <div class="card kpi-card">
+    <div class="kpi-icon" style="background: rgba(52, 168, 83, 0.12); color: var(--google-green);">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div>
+      <div class="kpi-value">{{ total_runs_today }}</div>
+      <div class="kpi-label">Today's Automated Actions</div>
+    </div>
+  </div>
+
+  <div class="card kpi-card">
+    <div class="kpi-icon" style="background: rgba(251, 188, 4, 0.15); color: var(--google-yellow);">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <div>
+      <div class="kpi-value">{{ successful_runs_today }}</div>
+      <div class="kpi-label">Successful Executions</div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Split View -->
+<div class="dashboard-split-grid">
+  <!-- Left: Recent Gmail Inbox Stream -->
+  <div class="card" style="padding: 24px;">
+    <div class="card-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.25rem;">📬</span>
+        <h2 class="card-title">Recent Gmail Threads</h2>
+      </div>
+      <a href="{{ url_for('dashboard.inbox') }}" class="btn btn-sm btn-outline">Open Full Inbox →</a>
+    </div>
+
+    {% if inbox_preview %}
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        {% for m in inbox_preview %}
+          <div style="padding: 14px 18px; background: var(--bg-surface-secondary); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: all var(--transition-fast); border: 1px solid transparent;" onmouseover="this.style.borderColor='var(--border-color)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="display: flex; align-items: center; gap: 14px; overflow: hidden; flex: 1;">
+              <div class="user-avatar" style="width: 36px; height: 36px; font-size: 0.875rem; flex-shrink: 0; background: var(--google-blue);">
+                {{ m.from[0].upper() if m.from else 'U' }}
+              </div>
+              <div style="overflow: hidden; flex: 1;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
+                  <span style="font-weight: 600; font-size: 0.875rem; color: var(--text-main);">{{ m.from.split('<')[0] }}</span>
+                  {% if m.is_unread %}<span class="chip chip-primary" style="font-size: 10px; padding: 2px 8px; font-weight: 700;">UNREAD</span>{% endif %}
+                </div>
+                <div style="font-size: 0.8125rem; color: var(--text-main); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ m.subject }}
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ m.snippet }}
+                </div>
+              </div>
+            </div>
+            <a href="{{ url_for('dashboard.inbox') }}" class="btn btn-sm btn-outline" style="flex-shrink: 0;">Read</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
+        {% if not connected_gmail or not connected_gmail.is_connected %}
+          <div style="font-size: 40px; margin-bottom: 12px;">🔒</div>
+          <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 6px;">Gmail Account Not Connected</h3>
+          <p style="font-size: 0.875rem; max-width: 360px; margin: 0 auto 16px auto;">Connect your Google account to enable autonomous AI reading, drafting, and real-time syncing.</p>
+          <a href="{{ url_for('settings.index') }}" class="btn btn-primary">Connect Gmail Account</a>
+        {% else %}
+          <p>No recent messages found in inbox.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Right: Gemini AI Assistant & Workflows -->
+  <div style="display: flex; flex-direction: column; gap: 28px;">
+    <!-- Gemini AI Quick Prompt Card -->
+    <div class="card" style="padding: 24px; background: linear-gradient(135deg, rgba(66, 133, 244, 0.08) 0%, rgba(155, 114, 203, 0.08) 100%); border: 1px solid rgba(155, 114, 203, 0.3);">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+        <div class="chat-avatar assistant" style="width: 42px; height: 42px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg>
+        </div>
+        <div>
+          <h3 style="font-size: 1.05rem; font-weight: 700; background: var(--gemini-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">NexusMail Assistant</h3>
+          <p style="font-size: 0.8125rem; color: var(--text-muted);">Autonomous Gmail intelligence at your command.</p>
+        </div>
+      </div>
+      <div>
+        <a href="{{ url_for('chat.index') }}" class="btn btn-gemini" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>Start AI Assistant Chat</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Active Automations Summary -->
+    <div class="card" style="padding: 24px;">
+      <div class="card-header">
+        <h2 class="card-title">Automated Workflows</h2>
+        <a href="{{ url_for('automation.builder') }}" class="btn btn-sm btn-primary">+ New Rule</a>
+      </div>
+
+      {% if recent_automations %}
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          {% for a in recent_automations %}
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--bg-surface-secondary); border-radius: var(--radius-md);">
+              <div>
+                <div style="font-weight: 600; font-size: 0.875rem; color: var(--text-main);">{{ a.name }}</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Trigger: {{ a.trigger_type }} • Level: {{ a.approval_mode }}</div>
+              </div>
+              <span class="chip {% if a.status == 'ACTIVE' %}chip-success{% else %}chip-warning{% endif %}">
+                {{ a.status }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.8125rem;">
+          No automations configured yet.
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Recent Activity Audit Trail -->
+    <div class="card" style="padding: 24px;">
+      <div class="card-header">
+        <h2 class="card-title">Activity Audit Trail</h2>
+        <a href="{{ url_for('logs.index') }}" class="btn btn-sm btn-outline">All Logs</a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; max-height: 240px; overflow-y: auto;">
+        {% for l in recent_logs %}
+          <div style="font-size: 0.8125rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+            <div>
+              <span class="chip chip-primary" style="font-size: 10px; padding: 2px 6px;">{{ l.category }}</span>
+              <span style="margin-left: 8px; font-weight: 500;">{{ l.action }}</span>
+            </div>
+            <span style="color: var(--text-muted); font-size: 11px;">{{ l.created_at.split('T')[1].split('.')[0] if 'T' in l.created_at else l.created_at }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
