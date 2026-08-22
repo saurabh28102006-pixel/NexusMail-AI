@@ -77,7 +77,7 @@ function startNewChat() {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg>
         </div>
         <div class="chat-bubble">
-          <div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">Gemini Workspace Assistant</div>
+          <div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">NexusMail Assistant</div>
           Hello! I am your AI Email Automation Agent. I can help you search, summarize, draft, reply, and organize your Gmail messages safely. What would you like to do today?
         </div>
       </div>
@@ -189,7 +189,7 @@ function appendMessageBubble(role, content) {
     : `<div class="chat-avatar assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg></div>`;
 
   const headerHtml = role === 'assistant' 
-    ? `<div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">Gemini Assistant</div>` 
+    ? `<div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">NexusMail Assistant</div>` 
     : '';
 
   div.innerHTML = `
@@ -227,7 +227,7 @@ function appendConfirmationCard(messageId, promptText, actions) {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg>
     </div>
     <div class="chat-bubble">
-      <div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">Gemini Assistant</div>
+      <div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">NexusMail Assistant</div>
       <div>${formatMarkdown(promptText)}</div>
       <div class="action-confirmation-card">
         <h4>⚠️ High-Impact Action Requires Confirmation</h4>
@@ -284,7 +284,7 @@ function appendTypingIndicator() {
     </div>
     <div class="chat-bubble" style="display:flex; align-items:center; gap:8px;">
       <span class="pulse-dot pulse-purple"></span>
-      <span style="color:var(--text-muted); font-size:0.875rem;">Gemini is thinking & inspecting Gmail...</span>
+      <span style="color:var(--text-muted); font-size:0.875rem;">NexusMail AI is thinking & inspecting Gmail...</span>
     </div>
   `;
   container.appendChild(div);
