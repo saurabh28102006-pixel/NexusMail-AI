@@ -17,13 +17,15 @@ gmail_bp = Blueprint('gmail', __name__, url_prefix='/gmail')
 def connect():
     """Initiate Google OAuth 2.0 Flow."""
     try:
-        flow = create_oauth_flow()
+        redirect_uri = url_for('gmail.oauth2callback', _external=True)
+        flow = create_oauth_flow(redirect_uri=redirect_uri)
         auth_url, state = flow.authorization_url(
             access_type='offline',
             include_granted_scopes='true',
             prompt='consent'
         )
         session['oauth_state'] = state
+        session['oauth_redirect_uri'] = redirect_uri
         if hasattr(flow, 'code_verifier') and flow.code_verifier:
             session['code_verifier'] = flow.code_verifier
         return redirect(auth_url)
@@ -43,7 +45,8 @@ def oauth2callback():
 
     try:
         stored_state = session.get('oauth_state')
-        flow = create_oauth_flow(state=state or stored_state)
+        stored_redirect_uri = session.get('oauth_redirect_uri') or url_for('gmail.oauth2callback', _external=True)
+        flow = create_oauth_flow(redirect_uri=stored_redirect_uri, state=state or stored_state)
         
         # Restore PKCE code verifier if present
         code_verifier = session.pop('code_verifier', None)
