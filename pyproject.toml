@@ -60,9 +60,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/YouBTech01/AI-Email-Automation-Agent"
-Repository = "https://github.com/YouBTech01/AI-Email-Automation-Agent.git"
-Issues = "https://github.com/YouBTech01/AI-Email-Automation-Agent/issues"
+Homepage = "https://nexusmail-ai.onrender.com"
+Repository = "https://github.com/saurabh28102006-pixel/NexusMail-AI.git"
+Issues = "https://github.com/saurabh28102006-pixel/NexusMail-AI/issues"
 
 [project.scripts]
 ai-email-agent = "app:main"

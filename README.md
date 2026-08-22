@@ -1,8 +1,14 @@
-# AI Email Automation Agent
+# NexusMail AI — Autonomous Email Intelligence & Automation Agent
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-NexusMail_AI-blue?style=for-the-badge&logo=render)](https://nexusmail-ai.onrender.com)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-NexusMail_AI-black?style=for-the-badge&logo=github)](https://github.com/saurabh28102006-pixel/NexusMail-AI)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 An enterprise-grade, controlled, AI-powered Gmail automation and management platform built with Python (Flask), SQLite, Google Gmail API, Google OAuth 2.0, OpenRouter AI, and a responsive Material Design 3 user interface.
 
-Designed specifically for production deployment on **cPanel Python / Phusion Passenger** shared hosting or standalone VPS environments.
+- **🌐 Live Production URL:** [https://nexusmail-ai.onrender.com](https://nexusmail-ai.onrender.com)
+- **📦 GitHub Repository:** [https://github.com/saurabh28102006-pixel/NexusMail-AI](https://github.com/saurabh28102006-pixel/NexusMail-AI)
 
 ---
 
@@ -36,11 +42,11 @@ Designed specifically for production deployment on **cPanel Python / Phusion Pas
      - **Level 3 (Trusted Automation)**: Auto-sends if AI confidence exceeds the configured threshold.
    - **Mandatory Duplicate Guard**: `(message_id, automation_id)` tracking table prevents duplicate runs or replies.
 
-6. **Enterprise Security & cPanel Ready**:
+6. **Enterprise Security & Cloud Ready**:
    - Bootstrap credentials (`admin` / `admin123`) with **forced password change on first login**.
    - Cryptographically hashed passwords (`scrypt` / `pbkdf2`).
    - Sensitive tokens encrypted at rest via AES/Fernet.
-   - cPanel `passenger_wsgi.py` integration and standalone `cron/automation_worker.py` for cPanel Cron.
+   - 1-Click Render.com / Railway / Docker / cPanel deployment ready.
    - Instant SQLite database snapshot backup and download.
 
 ---
@@ -56,8 +62,8 @@ Designed specifically for production deployment on **cPanel Python / Phusion Pas
 #### Option A: Install as Python Package (Recommended)
 ```bash
 # Clone the repository
-git clone https://github.com/YouBTech01/AI-Email-Automation-Agent.git
-cd AI-Email-Automation-Agent
+git clone https://github.com/saurabh28102006-pixel/NexusMail-AI.git
+cd NexusMail-AI
 
 # Create and activate virtual environment
 python -m venv venv
