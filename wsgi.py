@@ -3,7 +3,9 @@ Standard WSGI Entry Point for Production (Gunicorn, uWSGI, Passenger).
 """
 from app import create_app
 
-application = create_app()
+app = create_app()
+application = app
 
 if __name__ == '__main__':
-    application.run()
+    app.run()
+
